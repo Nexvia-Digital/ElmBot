@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c4a">
+<title>ELMBOT | Conduce inteligente</title>
+<style>
+:root{--navy:#102c4a;--blue:#1769d2;--cyan:#16bfd0;--mint:#e9f8f7;--ink:#1b2b40;--muted:#65758b;--line:#e2eaf2;--bg:#f4f8fc;--white:#fff;--green:#16865e;--shadow:0 12px 35px #193d6010}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit}.shell{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.side{background:linear-gradient(180deg,#102c4a,#153e65);color:white;padding:23px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 25px}.brandmark{height:44px;width:44px;border-radius:15px;background:linear-gradient(135deg,#21d4d9,#4e8cff);display:grid;place-items:center;color:#08233d;font-size:23px;font-weight:1000}.brand b{font-size:20px;letter-spacing:1.5px}.brand small{display:block;color:#c0d9ee;font-size:10px;letter-spacing:1px}.nav{display:grid;gap:6px}.nav a{text-decoration:none;padding:11px 13px;border-radius:12px;color:#d7e6f4;font-weight:600}.nav a:hover,.nav a.active{background:#ffffff1b;color:white}.side-note{margin-top:auto;padding:17px 10px;color:#d2e4f4;font-size:12px;border-top:1px solid #ffffff24}.main{padding:25px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:11px;color:#167d91;font-weight:800;letter-spacing:1.4px}.topbar h1{margin:2px 0;font-size:clamp(24px,3vw,34px);line-height:1.15;color:var(--navy)}.top-actions{display:flex;gap:8px;align-items:center}.safe{border:1px solid #cce8df;background:#f0fbf7;color:#187650;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--blue);color:white;box-shadow:0 5px 15px #1769d222}.btn:hover{filter:brightness(1.05)}.btn.light{background:#eef5fc;color:#23517d;box-shadow:none;border:1px solid #d9e6f2}.btn.mint{background:#dff7f2;color:#126c61;box-shadow:none}.btn.small{padding:8px 11px;font-size:12px}
+.hero{margin:22px 0 18px;border-radius:22px;overflow:hidden;position:relative;background:#dceef8;box-shadow:var(--shadow);min-height:210px;display:grid;grid-template-columns:1.1fr .9fr}.hero-copy{padding:30px;position:relative;z-index:1}.hero h2{font-size:clamp(25px,3.3vw,40px);line-height:1.08;color:#12395d;margin:0 0 11px;max-width:560px}.hero h2 span{color:#138c91}.hero p{color:#4d667e;max-width:550px;margin:0}.hero-art{background:linear-gradient(120deg,#d7f2f4,#dbeafa);display:flex;align-items:center;justify-content:center;overflow:hidden}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.95}.hero-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.col8{grid-column:span 8}.col4{grid-column:span 4}.col6{grid-column:span 6}.col12{grid-column:span 12}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h3{margin:0;color:#183b5b;font-size:17px}.muted{color:var(--muted);font-size:12px}.mapbox{border:1px solid #dce7ef;border-radius:14px;overflow:hidden;background:#eaf2f7}.mapbar{display:flex;gap:8px;padding:10px;background:white;border-bottom:1px solid var(--line)}input,select{border:1px solid #d6e1ec;border-radius:10px;padding:10px 11px;background:white;color:var(--ink);min-width:0;font:inherit}input{flex:1}.mapbar input{width:100%}iframe{display:block;width:100%;height:340px;border:0;background:#e9f1f5}.mapfoot{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#fbfdff}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.app{border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;background:#fbfdff}.app-logo{height:43px;width:43px;margin:0 auto 7px;border-radius:13px;display:grid;place-items:center;color:white;font-size:17px;font-weight:900;letter-spacing:-.5px}.uber{background:#111}.didi{background:#ff6c24}.indrive{background:#a5d82c;color:#17330a}.yango{background:#ed3345}.picap{background:#6836a5}.app strong{display:block;font-size:13px}.app small{display:block;color:var(--muted);font-size:10px;min-height:28px}.app .btn{width:100%;padding:8px 4px;font-size:11px;margin-top:7px}.state{font-size:10px;color:#8a6b23;display:block;margin-top:5px}.state.on{color:var(--green)}
+.opps{display:grid;gap:9px}.opp{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfdff}.opp strong{display:block;font-size:13px}.opp small{color:var(--muted);font-size:11px}.amount{font-weight:850;color:#14775d;font-size:17px;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f4f9fc;border:1px solid #e4edf4;border-radius:13px;padding:12px}.stat b{font-size:19px;color:#1769a6;display:block}.stat span{font-size:10px;color:var(--muted)}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:#63758b;margin-bottom:5px}.calcresult{margin-top:12px;background:linear-gradient(110deg,#effaf8,#eef6ff);border:1px solid #d9eeea;padding:14px;border-radius:13px}.calcresult b{font-size:23px;color:#13785e}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quote{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfdff}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#c9e8f2,#d9f2e9);display:grid;place-items:center;color:#23577a;font-weight:900;margin-bottom:8px}.quote p{font-size:12px;color:#50647a;margin:7px 0}.quote strong{font-size:11px}.disclaimer{background:#fff9e9;border:1px solid #f1e3b8;color:#7d6226;padding:10px 12px;border-radius:11px;font-size:11px;margin-top:11px}
+.footer{margin:20px 0 5px;text-align:center;color:#8090a3;font-size:11px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173b5b;color:white;border-radius:12px;padding:12px 17px;box-shadow:0 10px 35px #102c4a44;display:none;z-index:9;max-width:90%;text-align:center}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px 14px}.brand{padding:2px 4px 10px}.nav{display:flex;overflow:auto}.nav a{white-space:nowrap;padding:8px 11px;font-size:12px}.side-note{display:none}.main{padding:16px}.col8,.col4{grid-column:span 12}.hero{grid-template-columns:1fr}.hero-art{max-height:170px}.hero-art img{object-position:50% 40%}}
+@media(max-width:620px){.apps{grid-template-columns:repeat(2,1fr)}.app:last-child{grid-column:span 2}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.testimonials{grid-template-columns:1fr}.calcgrid{grid-template-columns:1fr}.main{padding:12px}.hero-copy{padding:22px}.topbar{align-items:flex-start}.safe{font-size:10px}.opp{flex-wrap:wrap}iframe{height:290px}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="brandmark">E</div><div><b>ELMBOT</b><small>CONDUCE INTELIGENTE</small></div></div>
+ <nav class="nav">
+  <a class="active" href="#inicio">⌂ Inicio</a><a href="#mapa">⌖ Mapa</a><a href="#apps">▣ Plataformas</a><a href="#oportunidades">↗ Oportunidades</a><a href="#calculadora">▦ Calculadora</a><a href="#opiniones">♡ Opiniones</a>
+ </nav>
+ <div class="side-note">Tu trabajo, nuestro apoyo.<br><b>Más claridad en cada recorrido.</b></div>
+</aside>
+<main class="main" id="inicio">
+ <header class="topbar"><div><div class="eyebrow">TU ALIADO EN LA CARRETERA</div><h1>Conduce con más tranquilidad.</h1><div class="muted">Compara oportunidades y organiza tu jornada desde un solo lugar.</div></div><div class="top-actions"><span class="safe">✓ Privacidad y control</span><button class="btn light small" onclick="showToast('Centro de ayuda: pronto podrás configurar tus canales de soporte.')">Ayuda</button></div></header>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">ELMBOT · CONDUCE INTELIGENTE</div><h2>Más claridad para elegir <span>mejores oportunidades.</span></h2><p>Consulta recorridos, compara valores estimados y abre tus aplicaciones de conductor. Tú mantienes el control de cada decisión.</p><div class="hero-buttons"><a class="btn" href="#oportunidades" style="text-decoration:none">Explorar oportunidades</a><a class="btn mint" href="#mapa" style="text-decoration:none">Ver mapa</a></div></div>
+  <div class="hero-art"><img src="assets/elmbot-visual.png" alt="Vista visual de ELMBOT y conductores" onerror="this.style.display='none'"></div>
+ </section>
+ <div class="grid">
+  <section class="card col8" id="mapa">
+   <div class="card-head"><div><h3>Mapa de Google</h3><div class="muted">Busca una dirección o explora la zona.</div></div><span class="safe">Mapa interactivo</span></div>
+   <div class="mapbox"><div class="mapbar"><input id="mapSearch" value="Medellín, Antioquia, Colombia" placeholder="Buscar dirección, barrio o ciudad"><button class="btn small" onclick="searchMap()">Buscar</button></div>
+    <iframe id="googleMap" title="Mapa de Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Medell%C3%ADn%2C%20Antioquia%2C%20Colombia&output=embed"></iframe>
+    <div class="mapfoot"><button class="btn light small" onclick="locateMe()">◎ Mi ubicación</button><button class="btn light small" onclick="directions()">↗ Cómo llegar</button><span class="muted" id="mapMessage">El mapa se carga desde Google Maps.</span></div>
+   </div>
+   <div class="muted" style="margin-top:8px">La búsqueda y las rutas se abren con Google Maps. La disponibilidad de ubicación depende de los permisos del navegador.</div>
+  </section>
+  <section class="card col4" id="apps">
+   <div class="card-head"><div><h3>Tus plataformas</h3><div class="muted">Conecta abriendo tu app de conductor.</div></div></div>
+   <div class="apps" id="appList"></div>
+   <div class="disclaimer">ELMBOT no solicita tus contraseñas. “Conectar” abre la búsqueda de la aplicación oficial en Google Play; la vinculación real depende de las opciones autorizadas por cada plataforma. “Desconectar” solo desactiva el estado dentro de ELMBOT.</div>
+  </section>
+  <section class="card col8" id="oportunidades">
+   <div class="card-head"><div><h3>Oportunidades para evaluar</h3><div class="muted">Ejemplos ilustrativos; reemplázalos por datos reales autorizados.</div></div><button class="btn light small" onclick="sortOpps()">Ordenar por valor/km</button></div>
+   <div class="stats"><div class="stat"><b id="oppCount">4</b><span>Ejemplos disponibles</span></div><div class="stat"><b id="bestValue">$18.500</b><span>Mayor pago ilustrativo</span></div><div class="stat"><b id="bestKm">$3.700</b><span>Valor aproximado por km</span></div></div>
+   <div class="opps" id="oppList" style="margin-top:12px"></div>
+   <div class="disclaimer">Los recorridos y valores son demostrativos, no son ofertas en vivo de Uber, DiDi, inDrive, Yango o Picap. No se garantiza duplicar ganancias.</div>
+  </section>
+  <section class="card col4" id="calculadora">
+   <div class="card-head"><div><h3>Calcula tu rentabilidad</h3><div class="muted">Estima el resultado de un servicio.</div></div></div>
+   <div class="calcgrid"><div class="field"><label>Pago recibido (COP)</label><input id="fare" type="number" value="18500" min="0"></div><div class="field"><label>Costos estimados (COP)</label><input id="cost" type="number" value="4500" min="0"></div></div>
+   <div class="calcresult"><div class="muted">Ganancia neta estimada</div><b id="net">$14.000</b><div class="muted" id="margin">Margen estimado: 75,7%</div></div>
+   <p class="muted">Incluye combustible, mantenimiento y otros costos para obtener una estimación más realista.</p>
+  </section>
+  <section class="card col12" id="opiniones">
+   <div class="card-head"><div><h3>Lo que queremos construir contigo</h3><div class="muted">Un servicio transparente, cercano y pensado para conductores.</div></div></div>
+   <div class="testimonials">
+    <article class="quote"><div class="avatar">CM</div><strong>Claridad antes de decidir</strong><p>“Quiero comparar mejor la distancia, el tiempo y el pago antes de aceptar un servicio.”</p><small class="muted">Ejemplo de experiencia deseada · Testimonio ilustrativo</small></article>
+    <article class="quote"><div class="avatar">AT</div><strong>Todo más organizado</strong><p>“Me gustaría tener mis herramientas de trabajo reunidas en un solo lugar y fáciles de usar.”</p><small class="muted">Ejemplo de experiencia deseada · Testimonio ilustrativo</small></article>
+    <article class="quote"><div class="avatar">JR</div><strong>Decisiones con tranquilidad</strong><p>“Lo importante es tener información clara y conservar siempre el control de mis viajes.”</p><small class="muted">Ejemplo de experiencia deseada · Testimonio ilustrativo</small></article>
+   </div>
+   <div class="disclaimer">Estas frases son ejemplos de diseño, no reseñas de clientes reales. Sustitúyelas por testimonios auténticos publicados con autorización de sus autores.</div>
+  </section>
+ </div>
+ <footer class="footer">ELMBOT · Herramientas para conductores · Las marcas y aplicaciones mencionadas pertenecen a sus respectivos titulares. ELMBOT no afirma afiliación oficial.</footer>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const apps=[
+ {id:'uber',name:'Uber',mark:'U',cls:'uber',search:'Uber Driver'},
+ {id:'didi',name:'DiDi',mark:'D',cls:'didi',search:'DiDi Conductor'},
+ {id:'indrive',name:'inDrive',mark:'iD',cls:'indrive',search:'inDrive Conductor'},
+ {id:'yango',name:'Yango',mark:'Y',cls:'yango',search:'Yango Pro Conductor'},
+ {id:'picap',name:'Picap',mark:'P',cls:'picap',search:'Picap Conductor'}
+];
+let active={},sorted=false;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',3200)}
+function renderApps(){document.getElementById('appList').innerHTML=apps.map(a=>`<div class="app"><div class="app-logo ${a.cls}">${a.mark}</div><strong>${a.name}</strong><small>${active[a.id]?'Estado activo en ELMBOT':'Aplicación de conductor'}</small><span class="state ${active[a.id]?'on':''}">${active[a.id]?'● Activa en ELMBOT':'○ Desactivada'}</span><button class="btn ${active[a.id]?'light':''}" onclick="toggleApp('${a.id}')">${active[a.id]?'Desconectar':'Conectar'}</button></div>`).join('')}
+function toggleApp(id){let a=apps.find(x=>x.id===id);if(active[id]){active[id]=false;renderApps();toast(a.name+' se desactivó en ELMBOT. No se cerró tu sesión en la otra aplicación.');return}
+ active[id]=true;renderApps();toast('Abriendo Google Play para '+a.search+'. Si ya la tienes instalada, abre la app desde tu teléfono.');const url='https://play.google.com/store/search?q='+encodeURIComponent(a.search)+'&c=apps';window.open(url,'_blank','noopener');}
+const opportunities=[
+ {app:'DiDi',route:'Laureles → El Poblado',km:8.2,min:22,pay:18500},
+ {app:'Uber',route:'Centro → Envigado',km:10.4,min:28,pay:17200},
+ {app:'inDrive',route:'Belén → Estadio',km:5.1,min:17,pay:12800},
+ {app:'Picap',route:'Manrique → Centro',km:4.3,min:15,pay:9900}
+];
+function money(v){return '$'+Math.round(v).toLocaleString('es-CO')}
+function renderOpps(){let arr=[...opportunities];if(sorted)arr.sort((a,b)=>b.pay/b.km-a.pay/a.km);document.getElementById('oppList').innerHTML=arr.map((o,i)=>`<div class="opp"><div><strong>${i+1}. ${o.app} · ${o.route}</strong><small>${o.km} km · ${o.min} min estimados</small></div><div class="amount">${money(o.pay)}<div class="muted">${money(o.pay/o.km)} / km</div></div><button class="btn light small" onclick="toast('Ejemplo seleccionado. No se envió ninguna solicitud a una plataforma.')">Detalles</button></div>`).join('');}
+function sortOpps(){sorted=!sorted;renderOpps();toast(sorted?'Ordenadas por mayor valor por kilómetro.':'Orden original restaurado.')}
+function searchMap(){let q=document.getElementById('mapSearch').value.trim();if(!q)return;document.getElementById('googleMap').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&output=embed';document.getElementById('mapMessage').textContent='Mostrando: '+q}
+function directions(){let q=document.getElementById('mapSearch').value.trim()||'Medellín, Antioquia';window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q),'_blank','noopener')}
+function locateMe(){if(!navigator.geolocation){toast('Tu navegador no permite obtener ubicación.');return}toast('Solicitando permiso de ubicación…');navigator.geolocation.getCurrentPosition(pos=>{let q=pos.coords.latitude+','+pos.coords.longitude;document.getElementById('mapSearch').value=q;document.getElementById('googleMap').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed';document.getElementById('mapMessage').textContent='Ubicación aproximada mostrada en Google Maps.'},()=>toast('No se pudo obtener la ubicación. Revisa los permisos del navegador.'),{enableHighAccuracy:true,timeout:10000})}
+function calc(){let f=Number(document.getElementById('fare').value)||0,c=Number(document.getElementById('cost').value)||0,n=f-c;document.getElementById('net').textContent=money(n);document.getElementById('margin').textContent='Margen estimado: '+(f>0?(n/f*100):0).toLocaleString('es-CO',{maximumFractionDigits:1})+'%'}
+document.getElementById('fare').addEventListener('input',calc);document.getElementById('cost').addEventListener('input',calc);renderApps();renderOpps();calc();
+</script></body></html>
